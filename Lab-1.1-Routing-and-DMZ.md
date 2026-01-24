@@ -51,9 +51,56 @@ sets up nat forwarding
 sets dns forwarding  
 
 
-
-
 # web01
+## Useful Commands
+* sudo yum install httpd  
+installs httpd  
+* sudo systemctl enable httpd  
+enables httpd  
+* sudo systemctl start httpd  
+starts httpd  
+* systemctl status httpd  
+checks the status of httpd  
+* sudo firewall-cmd --zone=public --add-port=80/tcp --permanent  
+adds port 80 tcp  
+* sudo firewall-cmd --zone=public --add-port=443/tcp --permanent  
+adds port 443 tcp  
+* sudo firewall-cmd --reload  
+reloads the firewall  
+
+### Syslog web01
+* dnf install rsyslog  
+used to install syslog  
+* sudo vi /etc/rsyslog.d/sec350.conf  
+this will create a new file that you must add the following into `user.notice @172.16.50.5` then restart the service.  
+* sudo systemctl restart rsyslog  
+restarts syslog  
+* logger -t test TESTFROMWEB01TOLOG01  
+sends test to log01  
+
+
 
 # log01
+## Useful Commands
+* sudo firewall-cmd --get-active zones  
+gets active zones of the firewall  
+* sudo firewall-cmd --zone=public --add-port=514/tcp --permanent  
+adds port 514 tcp  
+* sudo firewall-cmd --zone=public --add-port=514/udp --permanent  
+adds port 514 udp  
+* sudo firewall-cmd --reload  
+reloads firewall  
+
+### Syslog log01
+* systemctl status rsyslog  
+check if rsyslog is running  
+* sudo vi /etc/rsyslog.conf  
+this takes you into a file where you need to uncomment the two lines under `# Provides UDP syslog reception` and `# Provides TCP syslog reception`. This allows for the syslog to work.  
+* sudo systemctl restart rsyslog  
+restarts syslog  
+* netstat -tupan | grep 514  
+used to check if syslog is running on the right ports  
+* sudo tail -f /var/log/messages  
+displays recent log messages  
+
 
