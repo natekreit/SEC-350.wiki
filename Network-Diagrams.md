@@ -8,4 +8,8 @@
 | mgmt01   | ubuntu    |
 ------------------------
 
-<img width="835" height="607" alt="image" src="https://github.com/user-attachments/assets/eb6aa315-ba6f-4837-ba1d-152641816714" />
+### Week 1  
+<img width="835" height="607" alt="image" src="https://github.com/user-attachments/assets/eb6aa315-ba6f-4837-ba1d-152641816714" />  
+
+### Week 2  
+<img width="753" height="751" alt="image" src="https://github.com/user-attachments/assets/3c73149f-74c9-4738-8fe3-bd3782b447f1" />  
