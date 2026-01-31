@@ -1,7 +1,16 @@
 ### Deliverable 9
 How do you enhance the logs so that time stamp information is captured?  
-Linux:  
-* 
+Ubuntu Linux (rw01):  
+Comment out the line `#$ActionFileDefaultTemplate RSYSLOG TraditionalFileFormat` in `/etc/rsyslog.conf`.  
+Restart rsyslog with `sudo systemctl restart rsyslog`.  
+
+CentOS 7 Linux (web01):  
+Comment out the line `#module(load="builtin:omfile" Template="RSYSLOG_TraditionalFileFormat")` in `/etc/rsyslog.conf`.  
+Restart rsyslog with `sudo systemctl restart rsyslog`.  
+
+CentOS 7 Linux (log01):  
+Comment out the line `#$ActionFileDefaultTemplate RSYSLOG TraditionalFileFormat")` in `/etc/rsyslog.conf`.  
+Restart rsyslog with `sudo systemctl restart rsyslog`.  
 
 
 ### Deliverable 10
