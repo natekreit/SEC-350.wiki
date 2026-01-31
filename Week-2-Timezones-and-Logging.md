@@ -12,12 +12,15 @@ Augment your vyos documentation to include:
 * `ssh-copy-id [USERNAME]@[IPofSERVERtoSSHto]`
 
 3. Address how to log authpriv messages  
-To log authpriv messages you must add a line to the configuration file. You must add `authpriv.* @172.16.50.5` to the sec350.conf file.
+To log authpriv messages you must add a line to the configuration file. You must add `authpriv.* @172.16.50.5` to the sec350.conf file.  
 
 Augment your rsyslog documentation to cover:  
 1. the new drop in file configuration  
+`cd /etc/rsyslog.d/`  
+`sudo wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf`  
+`systemctl restart rsyslog`  
 
 2. the changes to the web01 client to forward authentication events  
+You must add `authpriv.* @172.16.50.5` to the sec350.conf file.
 
-Make sure to capture any difficulties or observations as reflections  
 
