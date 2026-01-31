@@ -1,5 +1,7 @@
 ### Deliverable 9
-
+How do you enhance the logs so that time stamp information is captured?  
+Linux:  
+* 
 
 
 ### Deliverable 10
