@@ -5,12 +5,11 @@
 ### Deliverable 10
 Augment your vyos documentation to include:  
 1. how to change a password  
-`passwd`  
-`sudo adduser [USERNAME]`  
-`sudo usermod -aG sudo [USERNAME]`  
-`sudo hostnamectl set-hostname [HOSTNAME]`  
+* `passwd`  
 
 2. how to turn on ssh and secure that ssh with rsa key based authentication.  
+`ssh-keygen`  
+`ssh-copy-id [USERNAME]@[IPofSERVERtoSSHto]`
 
 3. Address how to log authpriv messages  
 
