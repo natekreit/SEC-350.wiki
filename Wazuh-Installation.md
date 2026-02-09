@@ -5,7 +5,7 @@
 Installs wazuh  
 2. Create a group for linux machines  
 3. Create an agent for Web01  
-  1. Redhat/CentoS  
+  *1. Redhat/CentoS  
   2. CentOS 6 or higher  
   3. x86_64  
   4. 172.16.200.10  
