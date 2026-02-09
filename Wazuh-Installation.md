@@ -11,6 +11,6 @@ Installs wazuh
   *4. 172.16.200.10  
   *5. Linux  
   *6. Install chkconfig on web01  
-    * sudo yum install chkconfig  
-  7. Use the commands it gives you on web01  
-  8. Start the agent with the commands given  
+sudo yum install chkconfig  
+  *7. Use the commands it gives you on web01  
+  *8. Start the agent with the commands given  
