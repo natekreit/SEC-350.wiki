@@ -1,4 +1,6 @@
 ## fw01 Commands
+
+
 1. Create and link firewall zones to interfaces (eth0, eth1, eth2)
 ```  
 configure
@@ -96,3 +98,24 @@ set firewall ipv4 name WAN-to-LAN rule 1 action accept
 set firewall ipv4 name WAN-to-LAN rule 1 state related
 set firewall ipv4 name WAN-to-LAN rule 1 state established
 ```
+
+10. Configure LAN to DMZ Firewall
+```
+set firewall ipv4 name LAN-to-DMZ rule 10 description "allow 80/tcp from LAN to web01"
+set firewall ipv4 name LAN-to-DMZ rule 10 action accept
+set firewall ipv4 name LAN-to-DMZ rule 10 destination address 172.16.50.3
+set firewall ipv4 name LAN-to-DMZ rule 10 destination port 80
+set firewall ipv4 name LAN-to-DMZ rule 10 protocol tcp
+
+set firewall ipv4 name LAN-to-DMZ rule 20 description "allow 22/tcp from mgmt01 to DMZ"
+set firewall ipv4 name LAN-to-DMZ rule 20 action accept
+set firewall ipv4 name LAN-to-DMZ rule 20 source address 172.16.150.10
+set firewall ipv4 name LAN-to-DMZ rule 20 destination address 172.16.50.0/29
+set firewall ipv4 name LAN-to-DMZ rule 20 destination port 22
+set firewall ipv4 name LAN-to-DMZ rule 20 protocol tcp
+```
+
+
+
+### Other useful commands
+`delete firewall name WAN-to-DMZ rule 10`
