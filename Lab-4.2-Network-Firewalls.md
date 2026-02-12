@@ -76,3 +76,23 @@ set firewall ipv4 name DMZ-to-LAN rule 1 state established
 set firewall ipv4 name LAN-to-DMZ rule 1 description "allowing connections out"
 set firewall ipv4 name LAN-to-DMZ rule 1 action accept
 set firewall ipv4 name LAN-to-DMZ rule 1 state established
+```
+
+8. Configure LAN to WAN Firewall
+```
+set firewall ipv4 name LAN-to-WAN default-action drop
+set firewall ipv4 name LAN-to-WAN default-log
+set firewall zone WAN from LAN firewall name LAN-to-WAN
+set firewall ipv4 name LAN-to-WAN rule 1 action accept
+```
+
+9. Configure WAN to LAN Firewall
+```
+set firewall ipv4 name WAN-to-LAN default-action drop
+set firewall ipv4 name WAN-to-LAN default-log
+set firewall zone LAN from WAN firewall name WAN-to-LAN
+set firewall ipv4 name WAN-to-LAN rule 1 description "allowing connections out"
+set firewall ipv4 name WAN-to-LAN rule 1 action accept
+set firewall ipv4 name WAN-to-LAN rule 1 state related
+set firewall ipv4 name WAN-to-LAN rule 1 state established
+```
