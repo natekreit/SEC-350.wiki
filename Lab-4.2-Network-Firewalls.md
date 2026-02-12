@@ -27,3 +27,36 @@ set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ
 commit 
 save
 ```
+
+4. Allow HTTP inbound
+```
+set firewall name WAN-to-DMZ rule 10
+set firewall name WAN-to-DMZ rule 10 action accept
+set firewall name WAN-to-DMZ rule 10 description "Allow HTTP from WAN to DMZ"
+set firewall name WAN-to-DMZ rule 10 destination address 172.16.50.3
+set firewall name WAN-to-DMZ rule 10 destination port 80
+set firewall name WAN-to-DMZ rule 10 protocol tcp
+commit
+save
+```
+
+5. Allowing established connections out
+```
+set firewall ipv4 name DMZ-to-WAN rule 1 description "allow established connections back out"
+set firewall ipv4 name DMZ-to-WAN rule 1 action accept
+set firewall ipv4 name DMZ-to-WAN rule 1 state established
+commit
+save
+```
+
+6. LAN and DMZ firewall traffic
+```
+set firewall ipv4 name LAN-to-DMZ default-action drop
+set firewall ipv4 name LAN-to-DMZ default-log
+set firewall ipv4 name DMZ-to-LAN default-action drop
+set firewall ipv4 name DMZ-to-LAN default-log
+set firewall zone DMZ from LAN firewall name LAN-to-DMZ
+set firewall zone LAN from DMZ firewall name DMZ-to-LAN
+commit
+save
+```
