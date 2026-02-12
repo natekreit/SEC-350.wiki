@@ -130,6 +130,26 @@ set firewall zone LAN from MGMT firewall name MGMT-to-LAN
 set firewall zone MGMT from LAN firewall name LAN-to-MGMT
 ```
 
+2. LAN to MGMT rules
+```
+set firewall ipv4 name LAN-to-MGMT rule 10 description "agent to wazuh server"
+set firewall ipv4 name LAN-to-MGMT rule 10 action accept
+set firewall ipv4 name LAN-to-MGMT rule 10 destination address 172.16.200.10
+set firewall ipv4 name LAN-to-MGMT rule 10 destination port 1514,1515
+set firewall ipv4 name LAN-to-MGMT rule 10 protocol tcp
+
+set firewall ipv4 name LAN-to-MGMT rule 20 description "MGMT to WAZUH ports 443 and 22"
+set firewall ipv4 name LAN-to-MGMT rule 20 action accept
+set firewall ipv4 name LAN-to-MGMT rule 20 destination address 172.16.200.10
+set firewall ipv4 name LAN-to-MGMT rule 20 destination port 443,22
+set firewall ipv4 name LAN-to-MGMT rule 20 protocol tcp
+
+set firewall ipv4 name LAN-to-MGMT rule 1 description "allowing connections out"
+set firewall ipv4 name LAN-to-MGMT rule 1 action accept
+set firewall ipv4 name LAN-to-MGMT rule 1 state established
+```
+
+
 
 ### Other useful commands
 `delete firewall name WAN-to-DMZ rule [RuleNumber]`  
