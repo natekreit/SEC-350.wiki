@@ -118,4 +118,5 @@ set firewall ipv4 name LAN-to-DMZ rule 20 protocol tcp
 
 
 ### Other useful commands
-`delete firewall name WAN-to-DMZ rule 10`
+`delete firewall name WAN-to-DMZ rule [RuleNumber]`  
+Deletes firewall rule
