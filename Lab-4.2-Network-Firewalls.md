@@ -60,3 +60,19 @@ set firewall zone LAN from DMZ firewall name DMZ-to-LAN
 commit
 save
 ```
+
+7. Setting Wazuh agent
+```
+set firewall ipv4 name DMZ-to-LAN rule 10 description "Wazuh from Agent"
+set firewall ipv4 name DMZ-to-LAN rule 10 action accept
+set firewall ipv4 name DMZ-to-LAN rule 10 destination address 172.16.200.10
+set firewall ipv4 name DMZ-to-LAN rule 10 destination port 1514,1515
+set firewall ipv4 name DMZ-to-LAN rule 10 protocol tcp
+
+set firewall ipv4 name DMZ-to-LAN rule 1 description "allowing connections out"
+set firewall ipv4 name DMZ-to-LAN rule 1 action accept
+set firewall ipv4 name DMZ-to-LAN rule 1 state established
+
+set firewall ipv4 name LAN-to-DMZ rule 1 description "allowing connections out"
+set firewall ipv4 name LAN-to-DMZ rule 1 action accept
+set firewall ipv4 name LAN-to-DMZ rule 1 state established
