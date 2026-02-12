@@ -115,6 +115,20 @@ set firewall ipv4 name LAN-to-DMZ rule 20 destination port 22
 set firewall ipv4 name LAN-to-DMZ rule 20 protocol tcp
 ```
 
+## fw-mgmt01
+1. Setting zones
+```
+set firewall zone LAN
+set firewall zone MGMT
+set firewall zone LAN member interface eth0
+set firewall zone MGMT member interface eth1
+set firewall ipv4 name LAN-to-MGMT default-action drop
+set firewall ipv4 name MGMT-to-LAN default-action drop
+set firewall ipv4 name LAN-to-MGMT default-log
+set firewall ipv4 name MGMT-to-LAN default-log
+set firewall zone LAN from MGMT firewall name MGMT-to-LAN
+set firewall zone MGMT from LAN firewall name LAN-to-MGMT
+```
 
 
 ### Other useful commands
