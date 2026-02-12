@@ -149,7 +149,20 @@ set firewall ipv4 name LAN-to-MGMT rule 1 action accept
 set firewall ipv4 name LAN-to-MGMT rule 1 state established
 ```
 
+3. MGMT to LAN rules
+```
+set firewall ipv4 name MGMT-to-LAN rule 10 description "MGMT to LAN"
+set firewall ipv4 name MGMT-to-LAN rule 10 action accept
+set firewall ipv4 name MGMT-to-LAN rule 10 destination address 172.16.150.0/24
 
+set firewall ipv4 name MGMT-to-LAN rule 20 description "MGMT to DMZ"
+set firewall ipv4 name MGMT-to-LAN rule 20 action accept
+set firewall ipv4 name MGMT-to-LAN rule 20 destination address 172.16.50.0/29
+
+set firewall ipv4 name MGMT-to-LAN rule 1 description "allowing connections out"
+set firewall ipv4 name MGMT-to-LAN rule 1 action accept
+set firewall ipv4 name MGMT-to-LAN rule 1 state established
+```
 
 ### Other useful commands
 `delete firewall name WAN-to-DMZ rule [RuleNumber]`  
