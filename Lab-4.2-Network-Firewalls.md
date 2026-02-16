@@ -166,4 +166,6 @@ set firewall ipv4 name MGMT-to-LAN rule 1 state established
 
 ### Other useful commands
 `delete firewall name WAN-to-DMZ rule [RuleNumber]`  
-Deletes firewall rule
+Deletes firewall rule  
+`show firewall ipv4 name WAN-to-DMZ`  
+Shows firewall rules  
