@@ -32,12 +32,12 @@ save
 
 4. Allow HTTP inbound
 ```
-set firewall name WAN-to-DMZ rule 10
-set firewall name WAN-to-DMZ rule 10 action accept
-set firewall name WAN-to-DMZ rule 10 description "Allow HTTP from WAN to DMZ"
-set firewall name WAN-to-DMZ rule 10 destination address 172.16.50.3
-set firewall name WAN-to-DMZ rule 10 destination port 80
-set firewall name WAN-to-DMZ rule 10 protocol tcp
+set firewall ipv4 name WAN-to-DMZ rule 10
+set firewall ipv4 name WAN-to-DMZ rule 10 action accept
+set firewall ipv4 name WAN-to-DMZ rule 10 description "Allow HTTP from WAN to DMZ"
+set firewall ipv4 name WAN-to-DMZ rule 10 destination address 172.16.50.3
+set firewall ipv4 name WAN-to-DMZ rule 10 destination port 80
+set firewall ipv4 name WAN-to-DMZ rule 10 protocol tcp
 commit
 save
 ```
