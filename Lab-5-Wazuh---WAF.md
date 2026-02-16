@@ -14,3 +14,10 @@ set firewall ipv4 name DMZ-to-WAN rule 999 description "allow established connec
 set firewall ipv4 name DMZ-to-WAN rule 999 action accept
 set firewall ipv4 name DMZ-to-WAN rule 999 source address 172.16.50.3
 ```
+
+## web01 commands
+1. Adding mod_security, the core rule set, and php  
+`sudo dnf install mod_security mod_security_crs php php-common php-opcache php-cli php-gd php-curl php-mysqlnd -y`
+
+2. Delete rule 999 on fw01  
+`delete firewall name DMZ-to-WAN rule 999`  
