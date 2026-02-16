@@ -21,3 +21,7 @@ set firewall ipv4 name DMZ-to-WAN rule 999 source address 172.16.50.3
 
 2. Delete rule 999 on fw01  
 `delete firewall name DMZ-to-WAN rule 999`  
+
+3. Restart httpd  
+`sudo systemctl restart httpd`  
+
