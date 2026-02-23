@@ -4,7 +4,7 @@
 Removes a static route  
 
 ### fw1  
-#### setting up NAT port forwarding
+#### Setting up NAT port forwarding
 ```
 configure
 set nat destination rule 10 description HTTP->WEB01
@@ -16,4 +16,13 @@ set nat destination rule 10 translation port 80
 commit
 save
 show nat destination rule 10
+```
+
+#### Setuo ssh through mgmt01
+```
+configure
+delete service ssh listen-address 0.0.0.0
+set service ssh listen-address 172.16.150.2
+commit
+save
 ```
