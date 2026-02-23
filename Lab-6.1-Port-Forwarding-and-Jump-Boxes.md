@@ -18,7 +18,7 @@ save
 show nat destination rule 10
 ```
 
-#### Setuo ssh through mgmt01
+#### Setup ssh through mgmt01
 ```
 configure
 delete service ssh listen-address 0.0.0.0
