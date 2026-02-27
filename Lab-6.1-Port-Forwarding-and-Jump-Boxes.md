@@ -59,8 +59,15 @@ save
 2. Choose the architecture: x86_64
 3. Wazuh server address: 172.16.200.11
 4. Agent group: linux
-5. Install and enroll the agent:  
-6. Start the agent
+5. Download the agent on mgmt01:  
+curl -so wazuh-agent-4.3.11.deb https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.3.11-1_amd64.deb
+6. SCP the file onto Jump from mgmt01
+scp wazuh-agent-4.3.11.deb nate-adm@172.16.50.4:/home/nate-adm
+7. Start the agent on Jump
+sudo systemctl daemon-reload
+sudo systemctl enable wazuh-agent
+sudo systemctl start wazuh-agent
+sudo systemctl status wazuh-agent
 ```
 
 ## Reflection
