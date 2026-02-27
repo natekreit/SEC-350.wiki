@@ -17,3 +17,5 @@
 ### Week 3
 <img width="1134" height="807" alt="image" src="https://github.com/user-attachments/assets/e2d20f42-17bd-4257-9c53-dcdfb3d00253" />
 
+### Week 6
+<img width="1143" height="782" alt="image" src="https://github.com/user-attachments/assets/0f6b3c55-ee55-4037-aca1-78daf4259f56" />
