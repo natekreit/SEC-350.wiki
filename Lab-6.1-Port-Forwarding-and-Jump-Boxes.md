@@ -34,3 +34,21 @@ sudo useradd [USERNAME]
 ssh-keygen -t rsa ed25519 -C "USERNAME"
 ```  
 At this point you need to copy the file from rw01 to jump. This is best done by using ssh on mgmt01 to have both rw01 and jump terminals for easy access to copy and paste.  
+
+### Port Forward TCP/22 > Jump
+```
+configure
+set nat destination rule 15 description SSH>Jump
+set nat destination rule 15 destination port 22
+set nat destination rule 15 inbound-interface name eth0
+set nat destination rule 15 protocol tcp
+set nat destination rule 15 translation address 172.16.50.4
+set nat destination rule 15 translation port 22
+set firewall ipv4 name WAN-to-DMZ rule 15 action accept
+set firewall ipv4 name WAN-to-DMZ rule 15 description "Allow SSH from WAN to Jump"
+set firewall ipv4 name WAN-to-DMZ rule 15 destination address 172.16.50.4
+set firewall ipv4 name WAN-to-DMZ rule 15 destination port 22
+set firewall ipv4 name WAN-to-DMZ rule 15 protocol tcp
+commit
+save
+```
