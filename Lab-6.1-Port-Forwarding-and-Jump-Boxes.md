@@ -52,3 +52,12 @@ set firewall ipv4 name WAN-to-DMZ rule 15 protocol tcp
 commit
 save
 ```
+
+### Wazuh Agent on Jump
+```
+1. Choose the operating system: Debian/Ubuntu
+2. Choose the architecture: x86_64
+3. Wazuh server address: 172.16.200.11
+4. Agent group: linux
+
+```
