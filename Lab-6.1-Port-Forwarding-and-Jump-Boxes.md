@@ -26,3 +26,10 @@ set service ssh listen-address 172.16.150.2
 commit
 save
 ```
+
+### SSH Passwordless
+```
+sudo useradd [USERNAME]
+ssh-keygen -t rsa ed25519 -C "USERNAME"
+
+```
