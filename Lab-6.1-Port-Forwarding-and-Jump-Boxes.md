@@ -18,6 +18,11 @@ save
 show nat destination rule 10
 ```
 
+### Jump configuration
+<img width="987" height="325" alt="image" src="https://github.com/user-attachments/assets/822e74b4-e033-4d74-9ac6-a8d42b966eb5" />
+
+
+
 #### Setup ssh through mgmt01
 ```
 configure
