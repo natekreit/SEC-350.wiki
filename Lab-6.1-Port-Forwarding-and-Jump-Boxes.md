@@ -28,8 +28,9 @@ save
 ```
 
 ### SSH Passwordless
+Do this on rw01!  
 ```
 sudo useradd [USERNAME]
 ssh-keygen -t rsa ed25519 -C "USERNAME"
-
-```
+```  
+At this point you need to copy the file from rw01 to jump. This is best done by using ssh on mgmt01 to have both rw01 and jump terminals for easy access to copy and paste.  
