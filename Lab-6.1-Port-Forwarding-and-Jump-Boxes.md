@@ -59,5 +59,6 @@ save
 2. Choose the architecture: x86_64
 3. Wazuh server address: 172.16.200.11
 4. Agent group: linux
-
+5. Install and enroll the agent:  
+6. Start the agent
 ```
