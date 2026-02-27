@@ -76,3 +76,4 @@ sudo systemctl status wazuh-agent
 ```
 
 ## Reflection
+The part of this lab that gave me the most trouble was the passwordless ssh. I was unsure how to do this at first due to not being able to directly connect to Jump from rw01. However, I overcame this by using the mgmt01 box to ssh between both Jump and rw01. My only other problem I had was when I was configuring the wazuh agent. I fat fingered the keyboard and typed the wrong address. After a few minutes of troubleshooting I figured this out and then figured out how to uninstall the agent so I could reinstall it the right way.
