@@ -11,3 +11,16 @@
 * Traveler performs ssh key-based authentication with jump. Traveler is a Windows box, but ssh on powershell is nearly exactly the same as Linux to include   * key generation.  You will need to add a new public key to authorized_keys.  
 * dhcp01 serves a pool of dhcp addresses to the LAN from .100 to .150.  
 * wks01 uses dhcp addressing  
+
+
+## nginx fw rules
+```
+set firewall ipv4 name WAN-to-DMZ rule 11
+set firewall ipv4 name WAN-to-DMZ rule 11 action accept
+set firewall ipv4 name WAN-to-DMZ rule 11 description "Allow HTTP from WAN to DMZ"
+set firewall ipv4 name WAN-to-DMZ rule 11 destination address 172.16.50.4
+set firewall ipv4 name WAN-to-DMZ rule 11 destination port 80
+set firewall ipv4 name WAN-to-DMZ rule 11 protocol tcp
+commit
+save
+```
