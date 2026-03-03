@@ -24,3 +24,16 @@ set firewall ipv4 name WAN-to-DMZ rule 11 protocol tcp
 commit
 save
 ```
+
+## Passwordless login from windows to ubuntu
+1. Windows commands
+```
+ssh-keygen -t ed25519 -C "email@address"
+sftp user@172.16.150.10
+put id_ed25519.pub
+```
+
+2. Ubuntu commands
+`cat id_ed25519.pub > .ssh/authorized_keys`
+
+3. SSH with passwordless login
