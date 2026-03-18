@@ -91,7 +91,7 @@ set firewall ipv4 name LAN-to-WAN rule 1 action accept
 9. Configure WAN to LAN Firewall
 ```
 set firewall ipv4 name WAN-to-LAN default-action drop
-set firewall ipv4 name WAN-to-LAN default-log
+set firewall ipv4 name WAN-to-LAN enable-default-log
 set firewall zone LAN from WAN firewall name WAN-to-LAN
 set firewall ipv4 name WAN-to-LAN rule 1 description "allowing connections out"
 set firewall ipv4 name WAN-to-LAN rule 1 action accept
