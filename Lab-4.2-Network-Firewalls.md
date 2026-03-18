@@ -54,9 +54,9 @@ save
 6. LAN and DMZ firewall traffic
 ```
 set firewall ipv4 name LAN-to-DMZ default-action drop
-set firewall ipv4 name LAN-to-DMZ default-log
+set firewall ipv4 name LAN-to-DMZ enable-default-log
 set firewall ipv4 name DMZ-to-LAN default-action drop
-set firewall ipv4 name DMZ-to-LAN default-log
+set firewall ipv4 name DMZ-to-LAN enable-default-log
 set firewall zone DMZ from LAN firewall name LAN-to-DMZ
 set firewall zone LAN from DMZ firewall name DMZ-to-LAN
 commit
@@ -83,7 +83,7 @@ set firewall ipv4 name LAN-to-DMZ rule 1 state established
 8. Configure LAN to WAN Firewall
 ```
 set firewall ipv4 name LAN-to-WAN default-action drop
-set firewall ipv4 name LAN-to-WAN default-log
+set firewall ipv4 name LAN-to-WAN enable-default-log
 set firewall zone WAN from LAN firewall name LAN-to-WAN
 set firewall ipv4 name LAN-to-WAN rule 1 action accept
 ```
