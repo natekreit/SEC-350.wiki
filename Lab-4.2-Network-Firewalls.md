@@ -18,8 +18,8 @@ save
 ```
 set firewall ipv4 name WAN-to-DMZ default-action drop
 set firewall ipv4 name DMZ-to-WAN default-action drop
-set firewall ipv4 name WAN-to-DMZ default-log
-set firewall ipv4 name DMZ-to-WAN default-log
+set firewall ipv4 name WAN-to-DMZ enable-default-log
+set firewall ipv4 name DMZ-to-WAN enable-default-log
 ```
 
 3. Assign Firewalls to Zones
