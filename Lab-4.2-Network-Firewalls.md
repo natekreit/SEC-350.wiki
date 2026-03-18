@@ -7,9 +7,9 @@ configure
 set firewall zone WAN
 set firewall zone DMZ
 set firewall zone LAN
-set firewall zone WAN member interface eth0
-set firewall zone DMZ member interface eth1
-set firewall zone LAN member interface eth2
+set firewall zone WAN interface eth0
+set firewall zone DMZ interface eth1
+set firewall zone LAN interface eth2
 commit 
 save
 ```
