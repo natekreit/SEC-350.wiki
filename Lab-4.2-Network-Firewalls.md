@@ -24,8 +24,8 @@ set firewall ipv4 name DMZ-to-WAN enable-default-log
 
 3. Assign Firewalls to Zones
 ```
-set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN
-set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ
+set firewall zone WAN from DMZ firewall name DMZ-to-WAN
+set firewall zone DMZ from WAN firewall name WAN-to-DMZ
 commit 
 save
 ```
