@@ -19,3 +19,19 @@ set firewall ipv4 name LAN-to-MGMT rule 31 description "allow dns service ports"
 set firewall ipv4 name LAN-to-MGMT rule 31 destination port "53,88,123,137,138,389,636"
 set firewall ipv4 name LAN-to-MGMT rule 31 protocol udp
 ```
+
+Allowing access for agent installation on fw-mgmt:
+```
+set firewall name MGMT-to-LAN rule 999 action accept
+set firewall name MGMT-to-LAN rule 999 protocol all
+set firewall name LAN-to-MGMT rule 999 action accept
+set firewall name LAN-to-MGMT rule 999 protocol all
+```
+
+Allowing access for agent installation on fw01:
+```
+set firewall name WAN-to-LAN rule 999 action accept
+set firewall name WAN-to-LAN rule 999 protocol all
+set firewall name LAN-to-WAN rule 999 action accept
+set firewall name LAN-to-WAN rule 999 protocol all
+```
